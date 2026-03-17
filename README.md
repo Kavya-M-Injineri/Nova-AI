@@ -1,73 +1,99 @@
-# React + TypeScript + Vite
+# Nova AI — Developer Tool Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-style **beta waitlist landing page** for Nova AI, an AI-powered developer assistant. Built with React 19 and TypeScript on the frontend, and a FastAPI backend that handles email signups with Pydantic validation.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Highlights
 
-## React Compiler
+- Built a **FastAPI backend** with Pydantic email validation, CORS middleware, and a `/api/status` health endpoint returning live system metrics
+- Implemented **Framer Motion animations** including staggered reveals, scroll-triggered viewport animations, and an interactive feature modal with AnimatePresence transitions
+- Built a **full beta signup flow** — frontend email capture → async POST → FastAPI Pydantic validation → structured JSON response → animated toast feedback with error state handling
+- Designed a **glassmorphism UI system** with CSS custom properties, gradient text, sticky scroll-aware navbar, and a cohesive dark theme
+- Used **TypeScript throughout** with typed component props and strict interface definitions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite |
+| Animations | Framer Motion |
+| Icons | Lucide React |
+| Backend | FastAPI, Uvicorn |
+| Validation | Pydantic v2 (EmailStr) |
+| Styling | Custom CSS (glassmorphism design system) |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Sticky Navbar** — glass-effect navbar with scroll detection, inline email input, and CTA
+- **Hero Section** — animated headline with email capture and early access signup form
+- **Features Section** — 5 interactive feature cards with animated modal drill-down on click
+- **Beta Signup API** — Pydantic-validated email, structured response, CORS-enabled for local dev
+- **Status Endpoint** — returns agent latency, active node count, and last update timestamp
+
+---
+
+## Setup
+
+### Prerequisites
+- Node.js v20+
+- Python 3.10+
+
+### Frontend
+
+```bash
+npm install
+npm run dev
+# Runs at http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Backend
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+pip install fastapi uvicorn pydantic[email]
+python main.py
+# Runs at http://localhost:8001
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## API Reference
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/` | Health check — returns API version |
+| `POST` | `/api/signup` | Register beta email |
+| `GET` | `/api/status` | System status (latency, nodes, timestamp) |
+
+**POST `/api/signup`**
+```json
+// Request
+{ "email": "user@example.com" }
+
+// Response 200
+{ "message": "Successfully joined the beta!", "email": "user@example.com" }
+
+// Response 422
+{ "detail": "value is not a valid email address" }
+```
+
+---
+
+## Project Structure
+
+```
+├── src/
+│   ├── App.tsx            # Root — signup state, fetch logic, toast
+│   └── components/
+│       ├── Navbar         # Sticky glass navbar with email CTA
+│       ├── Hero           # Animated hero with signup form
+│       ├── Features       # Feature grid + AnimatePresence modal
+│       └── Footer         # Links and copyright
+├── main.py                # FastAPI app — signup, status, CORS
+├── vite.config.ts
+└── tsconfig.app.json
 ```
